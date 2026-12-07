@@ -1,0 +1,13 @@
+services:
+  watchtower:
+    image: nickfedor/watchtower
+    environment:
+      -  WATCHTOWER_POLL_INTERVAL=60 # Poll every 60 seconds
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    container_name: watchtower
+  mensaje:
+    image: braulioll/mensaje:latest
+    container_name: mensaje_actual
+    ports:
+      - 3000:8080
