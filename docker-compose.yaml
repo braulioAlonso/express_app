@@ -2,6 +2,7 @@ services:
   watchtower:
     image: nickfedor/watchtower
     restart: unless-stopped
+    command: ["mensaje_actual"]
     environment:
       -  WATCHTOWER_POLL_INTERVAL=30 # Poll every 60 seconds
     volumes:
